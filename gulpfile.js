@@ -79,6 +79,10 @@ function styles() {
 function scripts() {
   return src(paths.src.js)
     .pipe(sourcemaps.init())
+    .pipe(fileInclude({
+      prefix: '@@',
+      basepath: '@file'
+    }))
     .pipe(dest(paths.build.js))
     .pipe(uglify().on('error', notify.onError()))
     .pipe(sourcemaps.write('.'))
