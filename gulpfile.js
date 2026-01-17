@@ -9,6 +9,7 @@ const cleanCss = require('gulp-clean-css');
 const uglify = require('gulp-uglify');
 const notify = require('gulp-notify');
 const sourcemaps = require('gulp-sourcemaps');
+const webp = require('gulp-webp');
 
 // Конфигурация путей
 const paths = {
@@ -108,6 +109,13 @@ function images() {
     .pipe(dest(paths.build.img));
 }
 
+// Задача: Конвертация изображений в WebP
+function imagesWebp() {
+  return src(['./src/img/**/*.{jpg,jpeg,png}', '!./src/img/svg/**'], { encoding: false })
+    .pipe(webp())
+    .pipe(dest(paths.build.img));
+}
+
 // Слежение за файлами
 function watching() {
   browserSync.init({
@@ -120,7 +128,7 @@ function watching() {
   watch(paths.watch.html, html);
   watch(paths.watch.scss, styles);
   watch(paths.watch.js, scripts);
-  watch(paths.watch.img, images);
+  watch(paths.watch.img, parallel(images, imagesWebp));
   watch(paths.watch.svg, svgSprites);
   watch(paths.watch.resources, resources);
 }
@@ -130,8 +138,9 @@ exports.html = html;
 exports.styles = styles;
 exports.scripts = scripts;
 exports.svgSprites = svgSprites;
+exports.imagesWebp = imagesWebp;
 exports.cleanDist = cleanDist;
 
 // Основные сценарии
-exports.default = series(cleanDist, parallel(html, styles, scripts, resources, images, svgSprites), watching);
-exports.build = series(cleanDist, parallel(html, styles, scripts, resources, images, svgSprites));
+exports.default = series(cleanDist, parallel(html, styles, scripts, resources, images, imagesWebp, svgSprites), watching);
+exports.build = series(cleanDist, parallel(html, styles, scripts, resources, images, imagesWebp, svgSprites));
