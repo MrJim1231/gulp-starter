@@ -8,37 +8,57 @@
     border: none;
     cursor: pointer;
     padding: 0;
-    color: #fff; // White color for icon context
+    color: #fff; 
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+    z-index: 1001; // Ensure button stays above the sidebar
   }
 
   &__icon {
-    // fill: #fff; // Removed to allow currentColor to work correctly for both stroke (burger) and fill (close)
+    // fill: #fff; // Removed to allow currentColor
     
     &--close {
-      display: none; // Hidden initially
+      display: none; 
     }
   }
   
   &__list {
-      display: none; // List hidden initially (until toggled via JS)
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 250px; // Width of the sidebar
+      background-color: #222; // Slightly darker background
+      padding: 80px 20px 20px; // Padding top to clear the header/button area
+      z-index: 1000;
+      transform: translateX(100%); // Hidden off-screen to the right
+      transition: transform 0.3s ease-in-out;
+      box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+      
       list-style: none;
-      padding: 0;
       margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+  }
+
+  &__link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      display: block;
+      transition: color 0.2s;
+      
+      &:hover {
+          color: $primary-color;
+      }
   }
   
   &.menu-open {
        .nav-mobile__list {
-           display: block;
-           position: absolute;
-           top: 100%;
-           left: 0;
-           right: 0;
-           background-color: #333;
-           padding: 20px;
-           z-index: 100;
+           transform: translateX(0); // Slide in
        }
        .nav-mobile__icon--menu { display: none; }
        .nav-mobile__icon--close { display: block; }
