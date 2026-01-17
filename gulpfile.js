@@ -19,7 +19,6 @@ const paths = {
     js: './src/js/**/*.js',
     img: './src/img/**/*',
     svg: './src/img/svg/*.svg',
-    resources: './src/resources/**/*',
     fonts: './src/fonts/**/*'
   },
   build: {
@@ -27,8 +26,7 @@ const paths = {
     css: './dist/css/',
     js: './dist/js/',
     img: './dist/img/',
-    fonts: './dist/fonts/',
-    resources: './dist/'
+    fonts: './dist/fonts/'
   },
   watch: {
     html: './src/**/*.html',
@@ -36,7 +34,6 @@ const paths = {
     js: './src/js/**/*.js',
     img: './src/img/**/*',
     svg: './src/img/svg/*.svg',
-    resources: './src/resources/**/*',
     fonts: './src/fonts/**/*'
   },
   clean: './dist'
@@ -103,11 +100,7 @@ function svgSprites() {
     .pipe(dest(paths.build.img));
 }
 
-// Задача: Перенос ресурсов
-function resources() {
-  return src(paths.src.resources, { encoding: false })
-    .pipe(dest(paths.build.resources));
-}
+
 
 // Задача: Перенос обычных изображений
 function images() {
@@ -142,7 +135,6 @@ function watching() {
   watch(paths.watch.js, scripts);
   watch(paths.watch.img, parallel(images, imagesWebp));
   watch(paths.watch.svg, svgSprites);
-  watch(paths.watch.resources, resources);
   watch(paths.watch.fonts, fonts);
 }
 
@@ -156,5 +148,5 @@ exports.fonts = fonts;
 exports.cleanDist = cleanDist;
 
 // Основные сценарии
-exports.default = series(cleanDist, parallel(html, styles, scripts, resources, images, imagesWebp, svgSprites, fonts), watching);
-exports.build = series(cleanDist, parallel(html, styles, scripts, resources, images, imagesWebp, svgSprites, fonts));
+exports.default = series(cleanDist, parallel(html, styles, scripts, images, imagesWebp, svgSprites, fonts), watching);
+exports.build = series(cleanDist, parallel(html, styles, scripts, images, imagesWebp, svgSprites, fonts));
