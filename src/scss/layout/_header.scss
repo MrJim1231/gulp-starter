@@ -18,7 +18,7 @@
     color: #fff;
     text-decoration: none;
     transition: color 0.3s ease;
-    
+
     &:hover {
       color: $primary-color;
       text-decoration: underline;
@@ -35,12 +35,12 @@
       display: block; // Show the component
       margin-left: auto; // Push to right
     }
-    
+
     // Ensure container is flex to position toggle correctly
     .container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
   }
 }

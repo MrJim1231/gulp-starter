@@ -1,0 +1,27 @@
+{
+  "svguse": {
+    "scope": "html",
+    "prefix": "g-use",
+    "body": [
+      "<svg class=\"icon\">",
+      "  <use href=\"img/sprite.svg#$1\"></use>",
+      "</svg>"
+    ],
+    "description": "Snippet for use svg sprites"
+  },
+
+  "navigation": {
+    "scope": "html",
+    "prefix": "g-nav",
+    "body": [
+      "<nav class=\"nav\" title=\"$1\">",
+      "  <ul class=\"nav__list\">",
+      "    <li class=\"nav__item\"><a class=\"nav__link\" href=\"#\">$2</a></li>",
+      "    <li class=\"nav__item\"><a class=\"nav__link\" href=\"#\">$3</a></li>",
+      "    <li class=\"nav__item\"><a class=\"nav__link\" href=\"#\">$4</a></li>",
+      "  </ul>",
+      "</nav>"
+    ],
+    "description": "Snippet for navigation"
+  }
+}

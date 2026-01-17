@@ -1,0 +1,56 @@
+{
+  "scss laptop mixin": {
+    "scope": "scss,css",
+    "prefix": "laptop",
+    "body": [
+      "@include laptop {",
+      "  $0",
+      "}"
+    ],
+    "description": "Media query for laptop"
+  },
+
+  "scss tablet mixin": {
+    "scope": "scss,css",
+    "prefix": "tablet",
+    "body": [
+      "@include tablet {",
+      "  $0",
+      "}"
+    ],
+    "description": "Media query for tablet"
+  },
+
+  "scss mobile mixin": {
+    "scope": "scss,css",
+    "prefix": "mobile",
+    "body": [
+      "@include mobile {",
+      "  $0",
+      "}"
+    ],
+    "description": "Media query for mobile"
+  },
+
+  "scss small mobile mixin": {
+    "scope": "scss,css",
+    "prefix": "smobile",
+    "body": [
+      "@include small-mobile {",
+      "  $0",
+      "}"
+    ],
+    "description": "Media query for small mobile"
+  },
+
+  "scss custom breakpoint mixin": {
+    "scope": "scss,css",
+    "prefix": "g-r",
+    "body": [
+      "@include r($1) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Custom responsive breakpoint"
+  }
+}
