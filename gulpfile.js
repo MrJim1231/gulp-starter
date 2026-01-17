@@ -19,7 +19,8 @@ const paths = {
     js: './src/js/**/*.js',
     img: './src/img/**/*',
     svg: './src/img/svg/*.svg',
-    resources: './src/resources/**/*'
+    resources: './src/resources/**/*',
+    fonts: './src/fonts/**/*'
   },
   build: {
     html: './dist/',
@@ -35,7 +36,8 @@ const paths = {
     js: './src/js/**/*.js',
     img: './src/img/**/*',
     svg: './src/img/svg/*.svg',
-    resources: './src/resources/**/*'
+    resources: './src/resources/**/*',
+    fonts: './src/fonts/**/*'
   },
   clean: './dist'
 };
@@ -116,6 +118,12 @@ function imagesWebp() {
     .pipe(dest(paths.build.img));
 }
 
+// Задача: Перенос шрифтов
+function fonts() {
+  return src(paths.src.fonts, { encoding: false })
+    .pipe(dest(paths.build.fonts));
+}
+
 // Слежение за файлами
 function watching() {
   browserSync.init({
@@ -131,6 +139,7 @@ function watching() {
   watch(paths.watch.img, parallel(images, imagesWebp));
   watch(paths.watch.svg, svgSprites);
   watch(paths.watch.resources, resources);
+  watch(paths.watch.fonts, fonts);
 }
 
 // Экспорт задач
@@ -139,8 +148,9 @@ exports.styles = styles;
 exports.scripts = scripts;
 exports.svgSprites = svgSprites;
 exports.imagesWebp = imagesWebp;
+exports.fonts = fonts;
 exports.cleanDist = cleanDist;
 
 // Основные сценарии
-exports.default = series(cleanDist, parallel(html, styles, scripts, resources, images, imagesWebp, svgSprites), watching);
-exports.build = series(cleanDist, parallel(html, styles, scripts, resources, images, imagesWebp, svgSprites));
+exports.default = series(cleanDist, parallel(html, styles, scripts, resources, images, imagesWebp, svgSprites, fonts), watching);
+exports.build = series(cleanDist, parallel(html, styles, scripts, resources, images, imagesWebp, svgSprites, fonts));
