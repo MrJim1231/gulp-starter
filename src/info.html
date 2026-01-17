@@ -7,51 +7,54 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  
-  @@include('partials/header.html')
+  <div class="wrapper">
+    @@include('partials/header.html')
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1 class="hero__title">Страница Info</h1>
-        <p class="hero__subtitle">Пример верстки секции с вашими изображениями</p>
-      </div>
-    </section>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1 class="hero__title">Страница Info</h1>
+          <p class="hero__subtitle">Пример верстки секции с вашими изображениями</p>
+        </div>
+      </section>
 
-    <section class="gallery">
-      <div class="container">
-        <div class="gallery__grid">
-          <div class="gallery__item">
-            <div class="gallery__image-wrapper">
-              <picture>
-                <source srcset="img/1.webp" type="image/webp">
-                <img src="img/1.jpg" alt="Image 1" class="gallery__img">
-              </picture>
+      <section class="gallery">
+        <div class="container">
+          <div class="gallery__grid">
+            <div class="gallery__item">
+              <div class="gallery__image-wrapper">
+                <picture>
+                  <source srcset="img/1.webp" type="image/webp">
+                  <img src="img/1.jpg" alt="Image 1" class="gallery__img">
+                </picture>
+              </div>
+              <h3 class="gallery__caption">Проект Альфа</h3>
             </div>
-            <h3 class="gallery__caption">Проект Альфа</h3>
-          </div>
-          <div class="gallery__item">
-            <div class="gallery__image-wrapper">
-              <picture>
-                <source srcset="img/2.webp" type="image/webp">
-                <img src="img/2.jpg" alt="Image 2" class="gallery__img">
-              </picture>
+            <div class="gallery__item">
+              <div class="gallery__image-wrapper">
+                <picture>
+                  <source srcset="img/2.webp" type="image/webp">
+                  <img src="img/2.jpg" alt="Image 2" class="gallery__img">
+                </picture>
+              </div>
+              <h3 class="gallery__caption">Проект Бета</h3>
             </div>
-            <h3 class="gallery__caption">Проект Бета</h3>
-          </div>
-          <div class="gallery__item">
-            <div class="gallery__image-wrapper">
-              <picture>
-                <source srcset="img/3.webp" type="image/webp">
-                <img src="img/3.jpg" alt="Image 3" class="gallery__img">
-              </picture>
+            <div class="gallery__item">
+              <div class="gallery__image-wrapper">
+                <picture>
+                  <source srcset="img/3.webp" type="image/webp">
+                  <img src="img/3.jpg" alt="Image 3" class="gallery__img">
+                </picture>
+              </div>
+              <h3 class="gallery__caption">Проект Гамма</h3>
             </div>
-            <h3 class="gallery__caption">Проект Гамма</h3>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+
+    @@include('partials/footer.html')
+  </div>
 
   <script src="js/main.js"></script>
 </body>

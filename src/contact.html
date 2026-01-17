@@ -7,39 +7,42 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  
-  @@include('partials/header.html')
+  <div class="wrapper">
+    @@include('partials/header.html')
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1 class="hero__title">Связаться с нами</h1>
-        <p class="hero__subtitle">Мы всегда рады новым знакомствам и интересным проектам</p>
-      </div>
-    </section>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1 class="hero__title">Связаться с нами</h1>
+          <p class="hero__subtitle">Мы всегда рады новым знакомствам и интересным проектам</p>
+        </div>
+      </section>
 
-    <section class="contacts">
-      <div class="container">
-        <div class="contacts__grid">
-          <div class="contacts__info">
-            <h2>Информация</h2>
-            <p><strong>Адрес:</strong> г. Москва, ул. Веб-разработки, д. 1</p>
-            <p><strong>Email:</strong> info@example.com</p>
-            <p><strong>Телефон:</strong> +7 (999) 000-00-00</p>
-          </div>
-          <div class="contacts__form-wrapper">
-            <h2>Напишите нам</h2>
-            <form class="form">
-              <input type="text" placeholder="Ваше имя" class="form__input">
-              <input type="email" placeholder="Ваш Email" class="form__input">
-              <textarea placeholder="Ваше сообщение" class="form__textarea"></textarea>
-              <button type="submit" class="btn">Отправить</button>
-            </form>
+      <section class="contacts">
+        <div class="container">
+          <div class="contacts__grid">
+            <div class="contacts__info">
+              <h2>Информация</h2>
+              <p><strong>Адрес:</strong> г. Москва, ул. Веб-разработки, д. 1</p>
+              <p><strong>Email:</strong> info@example.com</p>
+              <p><strong>Телефон:</strong> +7 (999) 000-00-00</p>
+            </div>
+            <div class="contacts__form-wrapper">
+              <h2>Напишите нам</h2>
+              <form class="form">
+                <input type="text" placeholder="Ваше имя" class="form__input">
+                <input type="email" placeholder="Ваш Email" class="form__input">
+                <textarea placeholder="Ваше сообщение" class="form__textarea"></textarea>
+                <button type="submit" class="btn">Отправить</button>
+              </form>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+
+    @@include('partials/footer.html')
+  </div>
 
   <script src="js/main.js"></script>
 </body>

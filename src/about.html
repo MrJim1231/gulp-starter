@@ -7,28 +7,31 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  
-  @@include('partials/header.html')
+  <div class="wrapper">
+    @@include('partials/header.html')
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1 class="hero__title">О нашей компании</h1>
-        <p class="hero__subtitle">Узнайте больше о том, кто мы и чем занимаемся</p>
-      </div>
-    </section>
-
-    <section class="content">
-      <div class="container">
-        <div class="content__text">
-          <h2>Наша история</h2>
-          <p>Мы команда энтузиастов, которые любят создавать красивые и функциональные веб-сайты. Наш опыт позволяет решать задачи любой сложности.</p>
-          <h2>Наша миссия</h2>
-          <p>Делать интернет лучше, один проект за другим. Мы верим в чистоту кода и удобство интерфейсов.</p>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1 class="hero__title">О нашей компании</h1>
+          <p class="hero__subtitle">Узнайте больше о том, кто мы и чем занимаемся</p>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+
+      <section class="content">
+        <div class="container">
+          <div class="content__text">
+            <h2>Наша история</h2>
+            <p>Мы команда энтузиастов, которые любят создавать красивые и функциональные веб-сайты. Наш опыт позволяет решать задачи любой сложности.</p>
+            <h2>Наша миссия</h2>
+            <p>Делать интернет лучше, один проект за другим. Мы верим в чистоту кода и удобство интерфейсов.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    @@include('partials/footer.html')
+  </div>
 
   <script src="js/main.js"></script>
 </body>

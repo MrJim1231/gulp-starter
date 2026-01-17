@@ -7,28 +7,31 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  
-  @@include('partials/header.html')
+  <div class="wrapper">
+    @@include('partials/header.html')
 
-  <main>
-    <h1>Добро пожаловать в Gulp Starter!</h1>
-    <p>Это пример использования SVG спрайта через <code>&lt;use&gt;</code>.</p>
-    
-    <div class="icon-container">
-      <!-- Пример использования иконки из спрайта -->
-      <svg class="icon">
-        <use xlink:href="img/sprite.svg#logo"></use>
-      </svg>
-      <span>Логотип из спрайта</span>
-    </div>
+    <main>
+      <h1>Добро пожаловать в Gulp Starter!</h1>
+      <p>Это пример использования SVG спрайта через <code>&lt;use&gt;</code>.</p>
+      
+      <div class="icon-container">
+        <!-- Пример использования иконки из спрайта -->
+        <svg class="icon">
+          <use xlink:href="img/sprite.svg#logo"></use>
+        </svg>
+        <span>Логотип из спрайта</span>
+      </div>
 
-    <div class="icon-container">
-      <svg class="icon">
-        <use xlink:href="img/sprite.svg#star"></use>
-      </svg>
-      <span>Звезда из спрайта</span>
-    </div>
-  </main>
+      <div class="icon-container">
+        <svg class="icon">
+          <use xlink:href="img/sprite.svg#star"></use>
+        </svg>
+        <span>Звезда из спрайта</span>
+      </div>
+    </main>
+
+    @@include('partials/footer.html')
+  </div>
 
   <script src="js/main.js"></script>
 </body>
