@@ -1,2 +1,23 @@
-$primary-color: #3498db;
-$text-color: #333;
+:root {
+  --black: #161616;
+  --gray-dark: #454444;
+  --orange: #ed952b;
+  --yellow: #fec86e;
+  --cream: #fbf1d6;
+  --sky: #d3f5fe;
+  --white: #fff;
+  --gray-lite: #fafafa;
+  --cream-lite: #fefcf7;
+
+  // Основные цвета проекта
+  --primary-color: var(--orange);
+  --primary-hover: #d28224; // Темнее оранжевого
+  --text-color: var(--black);
+}
+
+// SCSS переменные
+$primary-color: var(--primary-color);
+$primary-hover: var(--primary-hover);
+$text-color: var(--text-color);
+$black: var(--black);
+$orange: var(--orange);
