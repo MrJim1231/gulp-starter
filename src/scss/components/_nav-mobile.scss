@@ -1,0 +1,46 @@
+@use "../abstracts" as *;
+
+.nav-mobile {
+  display: none; 
+
+  &__toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: #fff; // White color for icon context
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__icon {
+    // fill: #fff; // Removed to allow currentColor to work correctly for both stroke (burger) and fill (close)
+    
+    &--close {
+      display: none; // Hidden initially
+    }
+  }
+  
+  &__list {
+      display: none; // List hidden initially (until toggled via JS)
+      list-style: none;
+      padding: 0;
+      margin: 0;
+  }
+  
+  &.menu-open {
+       .nav-mobile__list {
+           display: block;
+           position: absolute;
+           top: 100%;
+           left: 0;
+           right: 0;
+           background-color: #333;
+           padding: 20px;
+           z-index: 100;
+       }
+       .nav-mobile__icon--menu { display: none; }
+       .nav-mobile__icon--close { display: block; }
+  }
+}
